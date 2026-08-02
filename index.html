@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="十四岁生日快乐 · 袁梓译 · 一个属于 C罗 与 葡萄牙 球迷的生日主场">
+<title>十四岁生日快乐 · 袁梓译</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&display=swap"></noscript>
+<style>
+  :root{
+    --bg:#0A120D;
+    --bg2:#0F1C14;
+    --green:#0B7A41;
+    --green-deep:#046A38;
+    --red:#DA291C;
+    --red-deep:#B32318;
+    --gold:#FFB400;
+    --cream:#F5EFDC;
+    --muted:#9FB3A3;
+    --font-display:'Anton','Noto Serif SC',sans-serif;
+    --font-en:'Oswald',sans-serif;
+    --font-cn:'Noto Serif SC',serif;
+    --font-hand:'Ma Shan Zheng',cursive;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-cn);
+    background:var(--bg);
+    color:var(--cream);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--red);color:#fff}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--red),var(--green-deep));border-radius:8px}
+
+  /* ---------- Progress bar ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));z-index:95}
+
+  /* ---------- Loader ---------- */
+  #loader{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s,visibility .6s}
+  #loader.done{opacity:0;visibility:hidden}
+  .loader-ball{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#e8eef1 45%,#b6c2c8 100%);position:relative;animation:spin 1.4s linear infinite;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+  .loader-ball i{position:absolute;width:26px;height:26px;margin-left:-13px;margin-top:-13px;background:#26323c;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);left:50%;top:50%}
+  .loader-ball i:nth-child(2){left:22%;top:70%;width:15px;height:15px;margin-left:-7px;margin-top:-7px}
+  .loader-ball i:nth-child(3){left:76%;top:66%;width:13px;height:13px;margin-left:-6px;margin-top:-6px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loader-txt{font-family:var(--font-display);font-size:20px;letter-spacing:4px;color:var(--gold);animation:blink 1s ease-in-out infinite alternate}
+  @keyframes blink{from{opacity:.4}to{opacity:1}}
+
+  /* ---------- Music button ---------- */
+  #musicBtn{position:fixed;top:16px;right:16px;z-index:90;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:30px;border:1px solid rgba(245,239,220,.25);background:rgba(10,18,13,.55);backdrop-filter:blur(6px);color:var(--cream);font-family:var(--font-en);font-size:13px;letter-spacing:1px;cursor:pointer;transition:.25s}
+  #musicBtn:hover{border-color:var(--gold);color:var(--gold)}
+  #musicBtn .ico{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--gold);transition:.25s}
+  #musicBtn.off .ico{background:var(--muted)}
+  #musicBtn .eq{display:flex;gap:2px;align-items:flex-end;height:14px;width:16px}
+  #musicBtn .eq i{width:3px;background:var(--gold);border-radius:2px;animation:eq 1s ease-in-out infinite}
+  #musicBtn .eq i:nth-child(1){height:6px}
+  #musicBtn .eq i:nth-child(2){height:11px;animation-delay:.15s}
+  #musicBtn .eq i:nth-child(3){height:8px;animation-delay:.3s}
+  @keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  #musicBtn.off .eq i{animation-play-state:paused;background:var(--muted)}
+
+  /* ---------- Section shells ---------- */
+  .section{position:relative;padding:clamp(80px,10vw,140px) clamp(18px,5vw,60px);overflow:hidden}
+  .wrap{max-width:1120px;margin:0 auto;position:relative;z-index:2}
+  .sec-head{margin-bottom:clamp(34px,5vw,56px);text-align:center}
+  .sec-kick{font-family:var(--font-en);font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-size:clamp(12px,1.4vw,15px)}
+  .sec-title{font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,6vw,3.6rem);line-height:1.15;margin-top:8px}
+  .sec-title .cn{display:block;font-family:var(--font-cn);font-size:.62em;letter-spacing:8px;font-weight:600;margin-top:6px}
+
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:100px 20px 70px}
+  .hero .grain,.hero::after{content:'';position:absolute;inset:0;pointer-events:none}
+  .hero::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");opacity:.05;mix-blend-mode:overlay}
+  .hero-bg{position:absolute;inset:0;background:
+    radial-gradient(120% 90% at 50% -10%,rgba(255,180,0,.14),transparent 50%),
+    radial-gradient(90% 70% at 80% 110%,rgba(11,122,65,.35),transparent 55%),
+    radial-gradient(90% 70% at 15% 110%,rgba(218,41,28,.18),transparent 55%),
+    linear-gradient(180deg,#0D1A12,#0A120D 70%)}
+  .beam{position:absolute;top:-25%;width:15vw;height:150%;transform-origin:top center;background:linear-gradient(to bottom,rgba(255,214,140,0),rgba(255,214,140,.12),rgba(255,255,255,0));filter:blur(10px);animation:beamGlow 6s ease-in-out infinite alternate}
+  .beam.b1{left:6%;transform:rotate(14deg)}
+  .beam.b2{left:40%;transform:rotate(-5deg);animation-delay:1.2s}
+  .beam.b3{right:8%;transform:rotate(-16deg);animation-delay:2.4s}
+  @keyframes beamGlow{from{opacity:.5}to{opacity:1}}
+  .sparkles{position:absolute;inset:0;pointer-events:none}
+  .sparkles i{position:absolute;border-radius:50%;animation:rise linear infinite;opacity:0}
+  @keyframes rise{0%{transform:translateY(0);opacity:0}14%{opacity:.9}86%{opacity:.75}100%{transform:translateY(-38vh);opacity:0}}
+
+  .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+  .hero-top{display:flex;align-items:center;gap:14px;opacity:0;animation:fadeUp 1s .15s forwards}
+  .flag{width:46px;height:32px;border-radius:3px;overflow:hidden;position:relative;background:linear-gradient(90deg,var(--green-deep) 0 40%,var(--red) 40% 100%);box-shadow:0 4px 14px rgba(0,0,0,.5);flex:none}
+  .flag::before{content:'';position:absolute;left:15%;top:50%;transform:translateY(-50%);width:14px;height:14px;border:2px solid #FFD700;border-radius:50%}
+  .flag::after{content:'';position:absolute;left:5%;top:50%;transform:translateY(-50%);width:20px;height:2px;background:#FFD700}
+  .hero-kicker{font-family:var(--font-en);font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--cream);font-size:clamp(12px,1.6vw,16px)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  .hero-name{margin-top:clamp(18px,3vw,28px);font-family:var(--font-cn);font-weight:900;font-size:clamp(2.4rem,9vw,5.2rem);letter-spacing:.28em;text-indent:.28em;opacity:0;animation:fadeUp 1s .35s forwards;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+
+  .hero-age{position:relative;display:flex;align-items:flex-start;line-height:1;margin:4px 0 6px;opacity:0;animation:fadeUp 1s .55s forwards}
+  .hero-num{font-family:var(--font-display);font-size:clamp(8.5rem,30vw,23rem);background:linear-gradient(180deg,#FFD76A 0%,var(--red) 62%,var(--red-deep) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 34px rgba(218,41,28,.4));letter-spacing:.02em}
+  .hero-unit{font-family:var(--font-cn);font-weight:900;font-size:clamp(1.8rem,6vw,3.4rem);color:var(--gold);margin-top:clamp(6px,2vw,16px);letter-spacing:.1em}
+  .hero-sub{margin-top:6px;font-family:var(--font-cn);font-weight:600;font-size:clamp(1.5rem,5vw,2.6rem);letter-spacing:.6em;text-indent:.6em;color:var(--cream);opacity:0;animation:fadeUp 1s .75s forwards}
+  .hero-en{margin-top:10px;font-family:var(--font-en);letter-spacing:6px;text-transform:uppercase;color:var(--muted);font-size:clamp(11px,1.5vw,14px);opacity:0;animation:fadeUp 1s .9s forwards}
+  .hero-siiiu{margin-top:clamp(18px,3vw,26px);font-family:var(--font-display);font-size:clamp(1.6rem,5vw,2.8rem);color:var(--gold);letter-spacing:6px;transform:rotate(-2deg);opacity:0;animation:fadeUp 1s 1.05s forwards;text-shadow:0 0 24px rgba(255,180,0,.5)}
+
+  .football{position:relative;width:120px;height:120px;margin-top:clamp(30px,5vw,46px);cursor:pointer;opacity:0;animation:fadeUp 1s 1.2s forwards;transition:transform .3s}
+  .football:hover{transform:scale(1.08) rotate(8deg)}
+  .football .ball{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#e8eef1 45%,#b6c2c8 100%);position:relative;box-shadow:0 22px 40px rgba(0,0,0,.55);animation:bob 3.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(10deg)}}
+  .football .ball i{position:absolute;background:#26323c;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+  .football .ball i:nth-child(1){left:50%;top:46%;width:38px;height:38px;--r:18deg}
+  .football .ball i:nth-child(2){left:26%;top:68%;width:22px;height:22px;--r:-32deg}
+  .football .ball i:nth-child(3){left:74%;top:66%;width:20px;height:20px;--r:64deg}
+  .football .ball i:nth-child(4){left:60%;top:22%;width:18px;height:18px;--r:0deg}
+  .football .ball i:nth-child(5){left:32%;top:30%;width:16px;height:16px;--r:40deg}
+  .ball-hint{margin-top:16px;font-family:var(--font-en);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  .siuu-pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);font-family:var(--font-display);font-size:clamp(3rem,14vw,9rem);color:var(--gold);opacity:0;pointer-events:none;z-index:120;text-shadow:0 0 60px rgba(255,180,0,.6)}
+  .siuu-pop.go{animation:siuu 1.6s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes siuu{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-6deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}35%{transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1.3)}}
+
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--font-en);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s 1.5s forwards}
+  .scroll-hint .line{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 1.6s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- Marquee ---------- */
+  .marquee{position:relative;z-index:3;background:linear-gradient(90deg,var(--red),var(--red-deep));padding:16px 0;transform:rotate(-1.2deg) scale(1.03);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  .marquee-inner{display:flex;width:max-content;animation:mq 22s linear infinite}
+  .mq-item{font-family:var(--font-display);font-size:clamp(15px,2vw,22px);letter-spacing:3px;color:#fff;padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
+  .mq-item .dot{width:9px;height:9px;background:var(--gold);border-radius:50%;flex:none;box-shadow:0 0 12px rgba(255,180,0,.9)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- Player card ---------- */
+  .player-sec{background:radial-gradient(120% 90% at 50% 0%,#123121,#0A1410 70%)}
+  .player-sec .sec-head{margin-bottom:clamp(20px,3vw,34px)}
+  .pcard{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,54px);align-items:center;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(245,239,220,.14);border-radius:26px;padding:clamp(26px,4vw,46px);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .pcard::before{content:'7';position:absolute;right:-20px;bottom:-60px;font-family:var(--font-display);font-size:220px;color:rgba(255,255,255,.05);pointer-events:none}
+  .jersey{position:relative;width:clamp(120px,18vw,170px);height:clamp(150px,22vw,200px);background:linear-gradient(180deg,var(--red),var(--red-deep));border-radius:22px 22px 16px 16px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 44px rgba(218,41,28,.45);transform:rotate(-3deg);flex:none}
+  .jersey::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:40%;height:16px;background:var(--green-deep);border-radius:4px}
+  .jersey::after{content:'';position:absolute;inset:10px 8px;border:2px dashed rgba(255,255,255,.28);border-radius:16px}
+  .jersey span{font-family:var(--font-display);font-size:clamp(3.4rem,9vw,5.4rem);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+  .pinfo{min-width:0}
+  .pname{font-family:var(--font-cn);font-weight:900;font-size:clamp(1.9rem,5vw,3rem);letter-spacing:.1em}
+  .ptag{margin-top:8px;color:var(--muted);font-size:clamp(13px,1.6vw,16px);letter-spacing:2px}
+  .ptag b{color:var(--gold);font-weight:600}
+  .pdivider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,180,0,.5),transparent);margin:18px 0}
+  .stats{display:flex;flex-direction:column;gap:12px}
+  .stat .slabel{display:flex;justify-content:space-between;font-family:var(--font-en);letter-spacing:2px;font-size:12px;color:var(--cream);margin-bottom:6px}
+  .bar{height:8px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+  .reveal.in .bar i{width:var(--w)}
+  .pfoot{margin-top:20px;font-family:var(--font-cn);color:var(--cream);letter-spacing:2px;line-height:1.9;font-size:clamp(13px,1.7vw,16px)}
+  .pfoot b{color:var(--gold)}
+
+  /* ---------- Gallery ---------- */
+  .gallery-sec{background:
+    radial-gradient(circle at 50% 40%,transparent 0 150px,rgba(245,239,220,.06) 151px 153px,transparent 154px),
+    linear-gradient(90deg,transparent 0 45%,rgba(245,239,220,.06) 45% 45.3%,transparent 45.3% 100%),
+    radial-gradient(120% 90% at 50% 0%,#16331f,#0B1711 70%)}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .gcard{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s;background:#12231a}
+  .gcard:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .gcard:nth-child(6){grid-column:span 2}
+  .gcard:nth-child(7){grid-column:span 2}
+  .gcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+  .gcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+  .gcard:hover img{transform:scale(1.08)}
+  .gcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,12,9,.75));pointer-events:none}
+  .gcard .no{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--font-display);font-size:15px;letter-spacing:1px;color:#fff;background:var(--red);padding:4px 10px;border-radius:20px;box-shadow:0 6px 16px rgba(218,41,28,.5)}
+  .gcard .cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff;font-size:clamp(13px,1.6vw,16px);letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.6);transition:transform .35s}
+  .gcard:hover .cap{transform:translateY(-4px)}
+  .gcard .edge{position:absolute;inset:8px;border:1px solid rgba(255,180,0,.45);border-radius:12px;z-index:2;opacity:0;transition:.4s;pointer-events:none}
+  .gcard:hover .edge{opacity:1}
+  .gcard.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(150deg,var(--red),var(--red-deep));text-align:center;cursor:default}
+  .gcard.tile .siuu{font-family:var(--font-display);font-size:2.6rem;color:#fff;letter-spacing:2px;animation:siuShake 1.8s ease-in-out infinite}
+  @keyframes siuShake{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.06)}}
+  .gcard.tile .st{font-family:var(--font-cn);letter-spacing:1px;color:rgba(255,255,255,.92);font-size:12px;line-height:1.6}
+  .gcard.tile::after{content:none}
+
+  /* ---------- Letter ---------- */
+  .letter-sec{background:radial-gradient(120% 100% at 50% 0%,#FBF5E4,#F1E8D0 70%);color:#2C2417}
+  .letter-sec .sec-kick{color:var(--red)}
+  .letter-sec .sec-title{color:#2C2417}
+  .letter-card{max-width:780px;margin:0 auto;background:#FFFCF3;border:1px solid rgba(179,35,24,.18);border-radius:8px;padding:clamp(30px,6vw,64px) clamp(24px,6vw,60px);position:relative;box-shadow:0 40px 90px rgba(60,40,10,.25)}
+  .letter-card::before,.letter-card::after{content:'';position:absolute;width:56px;height:56px;border:2px solid rgba(179,35,24,.35);pointer-events:none}
+  .letter-card::before{top:14px;left:14px;border-right:none;border-bottom:none;border-radius:8px 0 0 0}
+  .letter-card::after{bottom:14px;right:14px;border-left:none;border-top:none;border-radius:0 0 8px 0}
+  .letter-cn{font-family:var(--font-hand);font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:2;letter-spacing:2px}
+  .letter-cn .hl{color:var(--red);font-weight:bold}
+  .letter-sign{margin-top:26px;text-align:right;font-family:var(--font-hand);font-size:clamp(1.4rem,4vw,1.9rem);color:var(--red-deep)}
+  .letter-seal{margin-top:30px;text-align:center;font-family:var(--font-en);letter-spacing:4px;text-transform:uppercase;font-size:12px;color:rgba(44,36,23,.55)}
+  .letter-seal b{color:var(--red);letter-spacing:2px;font-size:14px}
+
+  /* ---------- Cake / finale ---------- */
+  .cake-sec{background:radial-gradient(120% 100% at 50% 0%,#0E2418,#070F0B 75%);text-align:center}
+  .cake-stage{position:relative;height:330px;max-width:520px;margin:clamp(20px,4vw,40px) auto 0}
+  .cake{position:relative;width:100%;height:100%}
+  .layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .layer.l1{bottom:0;width:min(340px,78%);height:56px;background:linear-gradient(180deg,#0B7A41,var(--green-deep))}
+  .layer.l2{bottom:52px;width:min(272px,64%);height:50px;background:linear-gradient(180deg,#E63B2E,var(--red-deep))}
+  .layer.l3{bottom:96px;width:min(204px,48%);height:42px;background:linear-gradient(180deg,#FFF8E7,#F0E2C4)}
+  .layer::before{content:'';position:absolute;top:-9px;left:-6px;right:-6px;height:18px;background-image:radial-gradient(circle 9px at 9px 9px,var(--drip,#fff) 96%,transparent 100%);background-size:18px 18px;background-repeat:repeat-x}
+  .layer.l1::before{--drip:var(--red)}
+  .layer.l2::before{--drip:#FFF8E7}
+  .layer.l3::before{--drip:var(--green)}
+  .candles{position:absolute;bottom:138px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:flex-end;height:70px}
+  .candle{width:11px;height:54px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(45deg,#FFF8E7 0 7px,var(--red) 7px 14px);box-shadow:inset -3px 0 4px rgba(0,0,0,.2);position:relative;transform-origin:bottom center}
+  .candle.topper{height:70px}
+  .candle.topper .tag{position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(-4deg);font-family:var(--font-display);font-size:12px;color:#fff;background:var(--red);padding:2px 6px;border-radius:4px;box-shadow:0 4px 12px rgba(218,41,28,.5);letter-spacing:1px}
+  .flame{position:absolute;top:-19px;left:50%;transform:translateX(-50%);width:9px;height:17px;border-radius:50% 50% 55% 55%;background:radial-gradient(circle at 50% 62%,#FFF6C9 0 32%,#FFD76A 45%,#FF9F1A 68%,transparent 72%);filter:drop-shadow(0 0 6px rgba(255,190,80,.9));animation:flame .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+  @keyframes flame{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.14) skewX(3deg)}}
+  .cake.blown .flame{animation:none!important;transform:translateX(-50%) scaleY(.12) scaleX(.55);opacity:0;transition:transform .7s cubic-bezier(.5,0,.7,1),opacity .9s}
+  .cake.blown .candle{animation:tilt .6s ease-out forwards}
+  .cake.blown .candle:nth-child(2n){animation-delay:.04s}
+  .cake.blown .candle:nth-child(3n){animation-delay:.08s}
+  @keyframes tilt{to{transform:rotate(var(--t,5deg))}}
+  .cake.blown .candle:nth-child(2n){--t:-7deg}
+  .cake.blown .candle:nth-child(3n){--t:6deg}
+  .smoke{position:absolute;bottom:196px;left:50%;transform:translateX(-50%);width:0;height:0;pointer-events:none}
+  .smoke span{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,rgba(220,220,220,.85),rgba(220,220,220,0) 70%);opacity:0;animation:none}
+  .cake.blown .smoke span{animation:smoke 2.4s ease-out forwards}
+  .smoke span:nth-child(1){left:-30px;animation-delay:.05s}
+  .smoke span:nth-child(2){left:6px;animation-delay:.25s}
+  .smoke span:nth-child(3){left:26px;animation-delay:.15s}
+  .smoke span:nth-child(4){left:-8px;animation-delay:.45s}
+  @keyframes smoke{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.9}100%{opacity:0;transform:translateY(-110px) scale(1.6)}}
+
+  .cake-hint{margin-top:6px;font-family:var(--font-en);letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-size:12px}
+  #blowBtn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:15px 34px;border:none;border-radius:40px;background:linear-gradient(90deg,var(--green),var(--green-deep));color:#fff;font-family:var(--font-en);font-weight:600;letter-spacing:3px;font-size:15px;cursor:pointer;box-shadow:0 16px 40px rgba(11,122,65,.5);transition:.3s;position:relative;z-index:5}
+  #blowBtn:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(11,122,65,.65)}
+  #blowBtn:disabled{opacity:.6;cursor:default;transform:none}
+  #blowBtn .mini{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#e8eef1 45%,#b6c2c8 100%);position:relative;display:inline-block}
+  #blowBtn .mini i{position:absolute;width:9px;height:9px;margin:-4px 0 0 -4px;left:50%;top:50%;background:#26323c;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+  .wish{position:relative;margin-top:34px;opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+  .wish.show{opacity:1;transform:none}
+  .wish .big{font-family:var(--font-display);font-size:clamp(2.6rem,10vw,6rem);color:var(--gold);letter-spacing:4px;text-shadow:0 0 50px rgba(255,180,0,.5);animation:siuShake 2s ease-in-out infinite}
+  .wish .cn{margin-top:12px;font-family:var(--font-cn);font-size:clamp(1.2rem,3vw,1.7rem);letter-spacing:4px;color:var(--cream)}
+
+  /* ---------- Footer ---------- */
+  footer{padding:50px 20px;text-align:center;border-top:1px solid rgba(245,239,220,.1);background:var(--bg)}
+  .foot-logo{display:inline-flex;align-items:center;gap:12px}
+  .foot-txt{margin-top:14px;font-family:var(--font-en);letter-spacing:3px;color:var(--muted);font-size:12px;text-transform:uppercase}
+  .foot-txt b{color:var(--gold)}
+  .foot-heart{color:var(--red);font-size:14px}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed;inset:0;background:rgba(5,10,7,.92);z-index:150;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.35s;backdrop-filter:blur(8px)}
+  .lightbox.open{opacity:1;visibility:visible}
+  .lightbox img{max-width:88vw;max-height:84vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:scale(.92);transition:.35s}
+  .lightbox.open img{transform:scale(1)}
+  .lb-btn{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(245,239,220,.3);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;transition:.25s;z-index:2;line-height:1}
+  .lb-btn:hover{background:var(--red);border-color:var(--red)}
+  .lb-prev{left:18px}
+  .lb-next{right:18px}
+  .lb-close{position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,239,220,.3);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer;z-index:2;transition:.25s}
+  .lb-close:hover{background:var(--red);border-color:var(--red)}
+  .lb-count{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);font-family:var(--font-en);letter-spacing:3px;color:var(--gold);font-size:14px}
+
+  /* ---------- Confetti ---------- */
+  .confetti{position:fixed;left:0;top:0;z-index:180;border-radius:2px;opacity:0;pointer-events:none;animation:confettiFall ease-in forwards;will-change:transform,opacity}
+  @keyframes confettiFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--drift,0px),var(--fall,110vh)) rotate(var(--spin,360deg));opacity:.85}}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:760px){
+    .pcard{grid-template-columns:1fr;text-align:center}
+    .jersey{margin:0 auto}
+    .pdivider{width:60%}
+    .stat .slabel{justify-content:center;gap:30px}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+    .gcard,.gcard:nth-child(1),.gcard:nth-child(6),.gcard:nth-child(7){grid-column:auto;grid-row:auto}
+    .gcard:nth-child(1){grid-column:span 2}
+    .gcard:nth-child(6){grid-column:span 2}
+    .gcard:nth-child(7){grid-column:span 2}
+    .hero-age{flex-direction:column;align-items:center}
+    .hero-unit{margin-top:0}
+    .lb-prev{left:8px}
+    .lb-next{right:8px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div id="loader">
+  <div class="loader-ball"><i></i><i></i><i></i></div>
+  <div class="loader-txt">SIIIIIU · 14</div>
+</div>
+
+<button id="musicBtn" class="off" title="背景音乐">
+  <span class="ico"></span>
+  <span class="eq"><i></i><i></i><i></i></span>
+  <span id="musicTxt">音乐</span>
+</button>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="flag"></div>
+      <div class="hero-kicker">PORTUGAL · CR7 LOVER</div>
+    </div>
+
+    <h1 class="hero-name">袁 梓 译</h1>
+
+    <div class="hero-age">
+      <span class="hero-num">14</span>
+      <span class="hero-unit">岁</span>
+    </div>
+
+    <p class="hero-sub">生 日 快 乐</p>
+    <p class="hero-en">HAPPY BIRTHDAY · 属于你的主场</p>
+
+    <div class="hero-siiiu">SIIIUUU !</div>
+
+    <div class="football" id="heroBall" title="点我！">
+      <div class="ball">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+    <div class="ball-hint">点一下这颗球，为你庆祝</div>
+  </div>
+
+  <div class="scroll-hint"><div class="line"></div>SCROLL · 进入你的主场</div>
+</header>
+
+<div class="siuu-pop" id="siuuPop">SIIIUUU!</div>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee">
+  <div class="marquee-inner" id="mqInner"></div>
+</div>
+
+<!-- ============ PLAYER PROFILE ============ -->
+<section class="section player-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kick">PLAYER PROFILE</div>
+      <h2 class="sec-title">球员档案<span class="cn">你的十四岁 · 你的主场</span></h2>
+    </div>
+
+    <div class="pcard reveal">
+      <div class="jersey"><span>14</span></div>
+      <div class="pinfo">
+        <p class="pname">袁梓译</p>
+        <p class="ptag">球队核心 · 全家主力<b>前锋</b></p>
+        <p class="ptag">头号球迷 · <b>葡萄牙</b> / <b>CR7</b> 信徒</p>
+        <div class="pdivider"></div>
+        <div class="stats">
+          <div class="stat">
+            <div class="slabel"><span>梦想 DREAMS</span><span>100</span></div>
+            <div class="bar"><i style="--w:100%"></i></div>
+          </div>
+          <div class="stat">
+            <div class="slabel"><span>坚持 GRIT</span><span>100</span></div>
+            <div class="bar"><i style="--w:100%"></i></div>
+          </div>
+          <div class="stat">
+            <div class="slabel"><span>快乐 HAPPINESS</span><span>100</span></div>
+            <div class="bar"><i style="--w:100%"></i></div>
+          </div>
+          <div class="stat">
+            <div class="slabel"><span>搞笑 HUMOR</span><span>100</span></div>
+            <div class="bar"><i style="--w:100%"></i></div>
+          </div>
+        </div>
+        <p class="pfoot">每一个<b>十四岁</b>，都值得一场冠军般的庆祝。<br>愿你像 C罗 一样奔跑，像 葡萄牙 一样热爱。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section gallery-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kick">GOALS &amp; GLORY</div>
+      <h2 class="sec-title">成长集锦<span class="cn">点开每一帧，都是你</span></h2>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section class="section letter-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kick">A LETTER FOR YOU</div>
+      <h2 class="sec-title">写在十四岁<span class="cn">给你的话</span></h2>
+    </div>
+
+    <div class="letter-card reveal">
+      <p class="letter-cn">
+        兄弟，十四岁生日快乐。<br>
+        像 <span class="hl">C罗</span> 一样去带球，像 C罗 一样去追梦——<br>
+        进了就庆祝，丢了就再来。<br>
+        在场上我是你的队友，<br>
+        在场下我是你的兄弟，<br>
+        任何时候，喊一声，我都在。<br>
+        你只管往前冲，剩下的交给我。<br>
+        十四岁的愿望，今年一定兑现。
+      </p>
+      <p class="letter-sign">—— 永远挺你的兄弟</p>
+      <div class="letter-seal">SIIIIUUU · <b>兄弟在</b> · FOREVER PORTUGAL</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAKE / FINALE ============ -->
+<section class="section cake-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kick">THE FINAL WHISTLE</div>
+      <h2 class="sec-title">许个愿吧<span class="cn">吹灭十四支蜡烛</span></h2>
+    </div>
+
+    <div class="cake-stage reveal" id="cakeStage">
+      <div class="cake" id="cake">
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <div class="layer l3"></div>
+        <div class="candles" id="candles"></div>
+        <div class="smoke" id="smoke"></div>
+      </div>
+    </div>
+
+    <p class="cake-hint">先在心里许下愿望 · 然后，踢出这决定性的一脚</p>
+    <button id="blowBtn"><span class="mini"><i></i></span>助你吹灭蜡烛</button>
+
+    <div class="wish" id="wish">
+      <div class="big">SIIIIIUUUU !</div>
+      <div class="cn">愿望已送达夜空 —— 十四岁的梦，一定会实现。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-logo">
+    <div class="flag"></div>
+  </div>
+  <div class="foot-txt">Made with <span class="foot-heart">♥</span> for <b>袁梓译</b> · 14th Birthday</div>
+  <div class="foot-txt">PORTUGAL · CR7 · GO &amp; GROW</div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev">‹</button>
+  <button class="lb-btn lb-next" id="lbNext">›</button>
+  <img id="lbImg" alt="照片预览">
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<script>
+/* ---------- 数据 ---------- */
+const PHOTOS = [
+  {src:'微信图片_20260802212651_48_13.jpg',    cap:'奔跑'},
+  {src:'微信图片_20260802212651_49_13.jpg',    cap:'闪光'},
+  {src:'微信图片_20260802212652_50_13.jpg',    cap:'并肩'},
+  {src:'微信图片_20260802212654_51_13.jpg',    cap:'高光'},
+  {src:'微信图片_20260802212656_52_13.jpg',    cap:'远方'},
+  {src:'微信图片_20260802212657_53_13.jpg',    cap:'今日十四岁'}
+];
+
+/* ---------- 生成相册 ---------- */
+(function buildGallery(){
+  const g = document.getElementById('gallery');
+  PHOTOS.forEach((p,i)=>{
+    const d = document.createElement('div');
+    d.className = 'gcard reveal';
+    d.style.transitionDelay = (i*0.06)+'s';
+
+    const img = document.createElement('img');
+    img.src = p.src; img.alt = p.cap; img.loading = 'lazy';
+
+    const no = document.createElement('span');
+    no.className = 'no';
+    no.textContent = 'NO.'+String(i+1).padStart(2,'0');
+
+    const cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.textContent = p.cap;
+
+    const edge = document.createElement('span');
+    edge.className = 'edge';
+
+    d.append(img, no, cap, edge);
+    d.addEventListener('click',()=>openLB(i));
+    g.appendChild(d);
+  });
+  const tile = document.createElement('div');
+  tile.className = 'gcard tile reveal';
+  tile.style.transitionDelay = (PHOTOS.length*0.06)+'s';
+  const tSiuu = document.createElement('div');
+  tSiuu.className = 'siuu';
+  tSiuu.textContent = 'SIIUU!';
+  const tSt = document.createElement('div');
+  tSt.className = 'st';
+  tSt.textContent = '我实在没有你的照片了 [哭笑]';
+  tile.append(tSiuu, tSt);
+  g.appendChild(tile);
+})();
+
+/* ---------- 灯箱 ---------- */
+let current = 0;
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCount = document.getElementById('lbCount');
+function showLB(){
+  lbImg.src = PHOTOS[current].src;
+  lbCount.textContent = (current+1)+' / '+PHOTOS.length;
+}
+function openLB(i){ current=i; showLB(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeLB(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('lbClose').addEventListener('click',closeLB);
+document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation(); current=(current+1)%PHOTOS.length; showLB();});
+document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation(); current=(current-1+PHOTOS.length)%PHOTOS.length; showLB();});
+lb.addEventListener('click',e=>{ if(e.target===lb) closeLB(); });
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') closeLB();
+  if(e.key==='ArrowRight'){ current=(current+1)%PHOTOS.length; showLB(); }
+  if(e.key==='ArrowLeft'){ current=(current-1+PHOTOS.length)%PHOTOS.length; showLB(); }
+});
+
+/* ---------- 彩带 ---------- */
+function confetti(n){
+  const colors=['#DA291C','#046A38','#FFB400','#F5EFDC','#FF8A00'];
+  const W=window.innerWidth, H=window.innerHeight;
+  const base=Math.round((W*H)/5200);
+  const count=Math.max(n||base, base, 120);
+  const fall=H+160;
+  for(let i=0;i<count;i++){
+    const p=document.createElement('div');
+    p.className='confetti';
+    const s=6+Math.random()*9;
+    p.style.width=s+'px';
+    p.style.height=(s*(Math.random()<.5?1:.62)).toFixed(1)+'px';
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.top=(-20-Math.random()*90)+'px';
+    p.style.background=colors[i%colors.length];
+    p.style.borderRadius=Math.random()<.25?'50%':'2px';
+    p.style.setProperty('--fall',fall+'px');
+    p.style.setProperty('--drift',(Math.random()*260-130)+'px');
+    p.style.setProperty('--spin',(Math.random()*1080-540)+'deg');
+    p.style.animationDuration=(2.3+Math.random()*2.2).toFixed(2)+'s';
+    p.style.animationDelay=(Math.random()*1.1).toFixed(2)+'s';
+    document.body.appendChild(p);
+    p.addEventListener('animationend',()=>p.remove());
+  }
+}
+
+/* ---------- 英雄区光点 ---------- */
+(function sparkles(){
+  const wrap=document.getElementById('sparkles');
+  const colors=['rgba(255,211,112,.9)','rgba(245,239,220,.8)','rgba(226,59,46,.7)','rgba(255,180,0,.8)'];
+  for(let i=0;i<48;i++){
+    const s=document.createElement('i');
+    const sz=(2+Math.random()*3).toFixed(1);
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.width=s.style.height=sz+'px';
+    s.style.background=colors[i%4];
+    s.style.boxShadow='0 0 8px '+colors[i%4];
+    s.style.animationDelay=(Math.random()*6)+'s';
+    s.style.animationDuration=(5+Math.random()*6).toFixed(1)+'s';
+    wrap.appendChild(s);
+  }
+})();
+
+/* ---------- 滚动进度条 ---------- */
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  bar.style.width=(p*100)+'%';
+},{passive:true});
+
+/* ---------- 滚动显现 ---------- */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- 跑马灯 ---------- */
+(function marquee(){
+  const items=['SIIIIUUU','HAPPY 14TH BIRTHDAY','袁梓译','PORTUGAL','CR7','十四岁生日快乐'];
+  const inner=document.getElementById('mqInner');
+  const chunk=items.map(t=>'<span class="mq-item">'+t+'<span class="dot"></span></span>').join('');
+  inner.innerHTML=chunk+chunk;
+})();
+
+/* ---------- 蜡烛 ---------- */
+(function candles(){
+  const box=document.getElementById('candles');
+  for(let i=0;i<14;i++){
+    const c=document.createElement('div');
+    c.className='candle'+(i===6?' topper':'');
+    if(i===6) c.innerHTML='<span class="tag">14</span>';
+    c.innerHTML+='<span class="flame"></span>';
+    box.appendChild(c);
+  }
+  const smoke=document.getElementById('smoke');
+  for(let i=0;i<4;i++){ const s=document.createElement('span'); smoke.appendChild(s); }
+})();
+
+/* ---------- 吹蜡烛 ---------- */
+const cake=document.getElementById('cake');
+const wish=document.getElementById('wish');
+const blowBtn=document.getElementById('blowBtn');
+blowBtn.addEventListener('click',()=>{
+  cake.classList.add('blown');
+  blowBtn.disabled=true;
+  confetti(240);
+  setTimeout(()=>wish.classList.add('show'),700);
+});
+
+/* ---------- 点球庆祝 ---------- */
+const siuuPop=document.getElementById('siuuPop');
+document.getElementById('heroBall').addEventListener('click',()=>{
+  siuuPop.classList.remove('go');
+  void siuuPop.offsetWidth;
+  siuuPop.classList.add('go');
+  confetti(150);
+});
+
+/* ---------- 加载 ---------- */
+let loaderDone=false;
+function hideLoader(){ if(loaderDone) return; loaderDone=true; document.getElementById('loader').classList.add('done'); confetti(140); }
+addEventListener('load',()=>setTimeout(hideLoader,500));
+setTimeout(hideLoader,2000);
+
+/* ---------- 背景音乐（Web Audio 合成的生日快乐） ---------- */
+const musicBtn=document.getElementById('musicBtn');
+const musicTxt=document.getElementById('musicTxt');
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+let actx=null, master=null, musicTimer=null, musicOn=false, activeOscs=[];
+
+function ensureAudio(){
+  actx=actx||new AudioCtx();
+  if(actx.state==='suspended') actx.resume();
+  if(!master){ master=actx.createGain(); master.gain.value=0.0001; master.connect(actx.destination); }
+}
+function stopActiveNotes(){
+  const now=actx.currentTime;
+  activeOscs.forEach(o=>{ try{ o.stop(now); }catch(e){} });
+  activeOscs=[];
+}
+function note(f,t,d,vol,type){
+  const o=actx.createOscillator();
+  const g=actx.createGain();
+  o.type=type||'triangle';
+  o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g); g.connect(master);
+  activeOscs.push(o);
+  o.onended=()=>{ activeOscs=activeOscs.filter(x=>x!==o); };
+  o.start(t); o.stop(t+d+0.05);
+}
+function midi(m){ return 440*Math.pow(2,(m-69)/12); }
+
+const SONG = [
+  /* 起拍 + 第一句 "Happy birthday to you" */
+  [67,.75,.32],[67,.5,.32],[69,1,.3],[67,1,.3],[72,2,.34],
+  /* 第二句 "Happy birthday to you" */
+  [67,.75,.32],[67,.5,.32],[69,1,.3],[67,1,.3],[74,2,.34],
+  /* 第三句 "Happy birthday dear 梓译" */
+  [67,.75,.32],[67,.5,.32],[79,1,.32],[76,1,.3],[72,1,.3],[71,1,.28],[69,1.5,.3],
+  /* 第四句 "Happy birthday to you" */
+  [74,.75,.32],[74,.5,.32],[76,1,.3],[72,1,.3],[74,1,.3],[72,2,.34]
+];
+const PAD = [
+  [48,55],[53,60],[55,62],[48,60]
+];
+
+function playSong(){
+  const beat=0.56;
+  let t=actx.currentTime+0.1;
+  let bar=0, barDur=0;
+  SONG.forEach(([m,d,vol])=>{
+    note(midi(m),t,d*beat,vol,'triangle');
+    note(midi(m+12),t,d*beat,vol*.18,'sine');
+    t+=d*beat; barDur+=d;
+    if(barDur>=5){ barDur=0; const [r1,r2]=PAD[bar%PAD.length]; note(midi(r1),t-5*beat,5*beat,.07,'sine'); note(midi(r2),t-5*beat,5*beat,.06,'sine'); bar++; }
+  });
+  const songLen=t-actx.currentTime;
+  clearTimeout(musicTimer);
+  musicTimer=setTimeout(()=>{ if(musicOn) playSong(); },(songLen-0.15)*1000);
+}
+
+musicBtn.addEventListener('click',()=>{
+  ensureAudio();
+  if(!musicOn){
+    stopActiveNotes();
+    const now=actx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(0.0001,now);
+    master.gain.exponentialRampToValueAtTime(1,now+0.35);
+    musicOn=true;
+    musicBtn.classList.remove('off');
+    musicTxt.textContent='音乐';
+    playSong();
+  }else{
+    musicOn=false;
+    clearTimeout(musicTimer);
+    stopActiveNotes();
+    const now=actx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(0.0001,now);
+    master.gain.exponentialRampToValueAtTime(0.0001,now+0.3);
+    musicBtn.classList.add('off');
+    musicTxt.textContent='音乐';
+  }
+});
+</script>
+</body>
+</html>
